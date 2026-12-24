@@ -1,30 +1,51 @@
-# Warframe blessing app
+# Warframe Bless Helper
 
-AI Experiment
+A small Cloudflare Worker app that generates Warframe relay blessing messages: bot commands, squad roles, whisper reminders and roll-call messages.
 
-Refactored from my python [blessing app](https://github.com/cyroth/warframe)
+Refactored from my Python [blessing app](https://github.com/cyroth/warframe).
 
+## Features
 
-This is a small Cloudflare Workers app that generates Warframe relay blessing messages.
+- Single-page form for region, relay, relay instance, blessers and an optional backup.
+- Generates the `!bless` bot command, squad message, per-blesser whispers, roll call and thank-you message.
+- Light/dark theme picker with **System**, **Light** and **Dark** options. Defaults to Dark on first visit and stores the choice in `localStorage` under the `theme` key.
+- No external assets or CDNs: all CSS and client JavaScript are served by the Worker itself.
+- All user input is HTML-escaped and responses include a restrictive Content Security Policy.
 
-Current state
--------------
+## Project layout
 
-- Single-file Worker: the UI, CSS and theme toggle logic are contained in `index.js`. There are no external static assets required.
-- Dark mode: the app defaults to Dark on first visit (when no saved preference). Use the select (System/Light/Dark) or the quick toggle in the header to change theme. The choice is stored in `localStorage` under the `theme` key.
-
-Run locally
------------
-
-Use Wrangler to preview locally:
-
-```powershell
-npx wrangler dev --local --port 8787
+```
+src/
+  index.js        Worker fetch handler, routing and response headers
+  blessings.js    Pure validation and message generation logic
+  template.js     Escaped HTML rendering
+  assets.js       Embedded CSS, client JS and theme bootstrap script
+test/
+  blessings.test.js
+  worker.test.js
 ```
 
-The app will be available at <http://127.0.0.1:8787> (or a similar local URL). Open DevTools > Application > Local Storage to inspect or clear the `theme` key if you want to reset preferences during testing.
+## Run locally
 
-Notes
------
+Requires Node.js 20 or newer.
 
-- Refactored by gemini and copilot
+```sh
+npm install
+npm run dev
+```
+
+The app will be available at <http://127.0.0.1:8787>. To reset the saved theme, clear the `theme` key in DevTools > Application > Local Storage.
+
+## Scripts
+
+| Command                | Description                                      |
+| ---------------------- | ------------------------------------------------ |
+| `npm run dev`          | Start the local Wrangler dev server on port 8787 |
+| `npm test`             | Run the unit tests with Node's built-in runner   |
+| `npm run format`       | Format the project with Prettier                 |
+| `npm run format:check` | Check formatting without writing files           |
+| `npm run deploy`       | Deploy the Worker with Wrangler                  |
+
+## Output format
+
+The generated message formats are intentionally kept compatible with the original app. Inputs are trimmed and leading `@` characters on usernames are stripped before generation.

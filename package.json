@@ -1,5 +1,21 @@
 {
-  "dependencies": {
+  "name": "warframe-bless-javascript",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker that generates Warframe relay blessing messages.",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "deploy": "wrangler deploy",
+    "test": "node --test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
     "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
