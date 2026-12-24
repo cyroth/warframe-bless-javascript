@@ -30,11 +30,31 @@ test/
 Requires Node.js 20 or newer.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
 The app will be available at <http://127.0.0.1:8787>. To reset the saved theme, clear the `theme` key in DevTools > Application > Local Storage.
+
+## Development
+
+The repository includes a lockfile, so use `npm ci` for a reproducible install.
+
+```sh
+npm test
+npm run format:check
+```
+
+Run `npm run format` before committing if Prettier reports formatting changes.
+
+Before the first deployment, authenticate Wrangler and select or add the Cloudflare account that owns the Worker:
+
+```sh
+npx wrangler login
+npm run deploy
+```
+
+`wrangler.toml` identifies the Worker as `warframe-bless-javascript` and uses `src/index.js` as its entry point.
 
 ## Scripts
 
